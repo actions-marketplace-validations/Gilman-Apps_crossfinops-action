@@ -1,0 +1,36 @@
+{
+  "name": "CrossFinOps for GitHub",
+  "url": "https://www.gilmanapps.com/docs/crossfinops-github",
+  "description": "Zero-source-egress Cloud-SQL, BigQuery, Snowflake, Terraform & LLM FinOps PR cost gate by Gilman Apps. Blocks runaway query scans, oversized warehouses, and unbudgeted frontier LLM spend inside your runner with zero repository contents permission.",
+  "hook_attributes": {
+    "url": "https://webhooks.gilmanapps.com/webhooks/github/crossfinops-github",
+    "active": true
+  },
+  "redirect_url": "https://www.gilmanapps.com/docs/crossfinops-github?installed=true",
+  "callback_urls": [
+    "https://www.gilmanapps.com/docs/crossfinops-github?installed=true"
+  ],
+  "setup_url": "https://www.gilmanapps.com/docs/crossfinops-github#setup",
+  "public": true,
+  "default_permissions": {
+    "checks": "write",
+    "statuses": "write",
+    "pull_requests": "read",
+    "metadata": "read"
+  },
+  "default_events": [
+    "check_run",
+    "check_suite",
+    "pull_request",
+    "pull_request_review"
+  ],
+  "gilmanapps_metadata": {
+    "appId": "gilman-github-crossfinops-v1",
+    "publisher": "Gilman Apps",
+    "supportEmail": "support@gilmanapps.com",
+    "privacyUrl": "https://www.gilmanapps.com/privacy",
+    "termsUrl": "https://www.gilmanapps.com/terms",
+    "zeroSourceCodePermission": true,
+    "zeroPiiStorage": true
+  }
+}

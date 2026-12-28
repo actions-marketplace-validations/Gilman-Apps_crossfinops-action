@@ -1,0 +1,15 @@
+{
+  "name": "@gilmanapps/crossfinops-github",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CrossFinOps for GitHub — Zero-Source-Egress Cloud-SQL, BigQuery, Snowflake, Terraform & LLM FinOps PR Cost Gate Action",
+  "type": "module",
+  "main": "src/runner.mjs",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {},
+  "author": "Gilman Apps <support@gilmanapps.com>",
+  "homepage": "https://www.gilmanapps.com/docs/crossfinops-github",
+  "license": "MIT"
+}

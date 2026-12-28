@@ -1,0 +1,82 @@
+name: 'CrossFinOps — Cloud-SQL, BigQuery, Snowflake & LLM Cost PR Gate'
+description: 'Zero-egress FinOps PR gate catching BigQuery/Snowflake scans, Terraform warehouse oversizing & LLM cost leaks.'
+author: 'Gilman Apps'
+branding:
+  icon: 'dollar-sign'
+  color: 'yellow'
+
+inputs:
+  scan-dir:
+    description: 'Local repository directory to scan for SQL, dbt models, Terraform (.tf), and LLM config/code files.'
+    required: false
+    default: '.'
+  changed-files-json:
+    description: 'Optional JSON array (or local JSON file path) of changed PR file paths to scope scanning strictly to the PR diff.'
+    required: false
+    default: '[]'
+  max-monthly-cost-impact-usd:
+    description: 'Maximum estimated monthly cost impact (USD) allowed before blocking merge.'
+    required: false
+    default: '500'
+  fail-on-severity:
+    description: 'Minimum finding severity that blocks the PR (CRITICAL, HIGH, MEDIUM, LOW, or NONE).'
+    required: false
+    default: 'HIGH'
+  max-snowflake-warehouse-size:
+    description: 'Maximum allowed Snowflake warehouse size before flagging oversizing (e.g. LARGE).'
+    required: false
+    default: 'LARGE'
+  max-auto-suspend-seconds:
+    description: 'Maximum allowed Snowflake warehouse AUTO_SUSPEND timeout in seconds.'
+    required: false
+    default: '300'
+  repository:
+    description: 'Repository identifier in owner/repo format.'
+    required: false
+    default: ''
+  pr-number:
+    description: 'Pull request number being gated.'
+    required: false
+    default: ''
+  head-sha:
+    description: 'Head commit SHA being analyzed.'
+    required: false
+    default: ''
+  output-dir:
+    description: 'Local runner directory for crossfinops-report.json, crossfinops.sarif, and crossfinops-findings.csv.'
+    required: false
+    default: 'crossfinops-reports'
+  fail-on-violation:
+    description: 'Exit non-zero when blocking FinOps findings or monthly budget threshold breaches occur (true/false).'
+    required: false
+    default: 'true'
+
+outputs:
+  passed:
+    description: 'Whether all CrossFinOps SQL, Terraform, and LLM spend checks passed (true/false).'
+  finding-count:
+    description: 'Total number of FinOps cost anti-patterns detected.'
+  critical-count:
+    description: 'Number of CRITICAL severity FinOps findings.'
+  high-count:
+    description: 'Number of HIGH severity FinOps findings.'
+  medium-count:
+    description: 'Number of MEDIUM severity FinOps findings.'
+  low-count:
+    description: 'Number of LOW severity FinOps findings.'
+  estimated-monthly-impact-usd:
+    description: 'Estimated pre-merge monthly avoidable cloud & AI spend impact in USD.'
+  cost-risk-tier:
+    description: 'Aggregated pre-merge cost risk tier (LOW, MEDIUM, HIGH, or CRITICAL).'
+  report-sha256:
+    description: 'Deterministic SHA-256 hex digest of the FinOps report payload.'
+  report-path:
+    description: 'Local path to generated crossfinops-report.json.'
+  sarif-path:
+    description: 'Local path to generated SARIF 2.1.0 crossfinops.sarif.'
+  csv-path:
+    description: 'Local path to generated formula-safe RFC-4180 crossfinops-findings.csv.'
+
+runs:
+  using: 'node20'
+  main: 'src/runner.mjs'
